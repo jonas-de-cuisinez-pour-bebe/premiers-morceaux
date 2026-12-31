@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Jonas a peur de mal faire, épisode 1 : les premiers morceaux</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Lexend;src:url(img/Lexend.ttf);font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--vert:#15A466;--fonce:#0B7A4A;--orange:#FFA500;--rose:#CA0244;--blanc:#FFFBF9;--noir:#010906;--bas:max(18px,env(safe-area-inset-bottom));--haut:max(12px,env(safe-area-inset-top))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f7d2bb;color:var(--noir);font:400 17px/1.4 Lexend,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,a{font:inherit;color:inherit;touch-action:manipulation}button{border:0;cursor:pointer}:focus-visible{outline:3px solid var(--noir);outline-offset:3px}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .6s}[data-monde] #scene{opacity:1}
+.titre{font-family:Lexend,sans-serif;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;line-height:.98;text-wrap:balance}
+.cta{display:block;width:100%;min-height:60px;padding:14px 28px;border-radius:99px;background:var(--orange);color:var(--noir);font-weight:600;font-size:19px;text-align:center;text-decoration:none;box-shadow:0 5px 0 #c77f00;transition:transform .12s,box-shadow .12s}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 #c77f00}
+#barre{position:fixed;top:var(--haut);left:16px;right:16px;display:flex;align-items:center;gap:12px;z-index:5;pointer-events:none}
+#fil{flex:1;height:12px;border-radius:9px;background:#fffbf9cc;overflow:hidden;opacity:0;transition:opacity .3s}#fil i{display:block;height:100%;border-radius:9px;background:var(--vert);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+#son{pointer-events:auto;margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--blanc);display:grid;place-items:center}#son svg{width:22px}#son .x{display:none}#son[aria-pressed=true] .x{display:block}#son[aria-pressed=true] .o{display:none}
+[data-phase=jeu] #fil{opacity:1}
+.ecran{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;z-index:4;pointer-events:none}.ecran>*{pointer-events:auto}
+[data-phase=titre] #accueil,[data-phase=fin] #fin{display:flex}
+#accueil{justify-content:space-between;padding:calc(var(--haut) + 58px) 24px calc(var(--bas) + 14px);text-align:center}
+#accueil h1{font-size:clamp(44px,14vw,80px);color:var(--fonce)}#accueil .ep{font-weight:600;font-size:18px;margin-top:10px}
+#accueil .bas,.carte{width:100%;max-width:430px}#accueil .bas p{margin-top:16px;font-size:15px;font-weight:500;color:var(--blanc);text-shadow:0 1px 8px #3b2418cc}
+#jouer:disabled{background:linear-gradient(90deg,var(--orange) calc(var(--k,0)*100%),#ffd693 0);box-shadow:none}
+#consigne{position:fixed;top:calc(var(--haut) + 62px);left:50%;width:max-content;max-width:min(440px,calc(100vw - 32px));transform:translate(-50%,-14px);opacity:0;transition:.25s;background:var(--blanc);border-radius:24px;padding:13px 22px;text-align:center;font-size:18px;line-height:1.32;pointer-events:none;z-index:3;text-wrap:balance}
+#consigne.la{opacity:1;transform:translate(-50%,0)}#consigne b{font-weight:650}#consigne small{display:block;font-size:14px;color:#3f5a4e}#consigne small+b{font-size:21px}
+#bulle{position:fixed;left:50%;bottom:calc(var(--bas) + 6px);width:min(460px,calc(100vw - 28px));transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:.22s;background:var(--blanc);border-radius:24px;padding:26px 22px 20px;font-size:20px;line-height:1.34;font-weight:500;text-align:left;z-index:4;min-height:104px}
+#bulle.la{opacity:1;transform:translate(-50%,0);pointer-events:auto}#qui{position:absolute;top:-17px;left:18px;padding:6px 17px;border-radius:99px;color:#fff;font-weight:600;font-size:16px;background:#b8470d}#bulle[data-qui=j] #qui{background:#6b4226}
+#serrer{position:fixed;left:50%;bottom:calc(var(--bas) + 14px);width:132px;height:132px;border-radius:50%;background:var(--orange);color:var(--noir);font-weight:650;font-size:21px;transform:translate(-50%,190px);opacity:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s,box-shadow .1s;box-shadow:0 8px 0 #c77f00;touch-action:none;z-index:3;visibility:hidden}
+#serrer.la{transform:translate(-50%,0);opacity:1;visibility:visible}#serrer.la:active{transform:translate(-50%,7px);box-shadow:0 1px 0 #c77f00}
+#serrer.la::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--orange);animation:onde 1.5s infinite ease-out}#serrer:active::before{animation:none!important;opacity:0}@keyframes onde{to{transform:scale(1.32);opacity:0}}
+#verdict{position:fixed;left:50%;top:calc(var(--haut) + 74px);transform:translate(-50%,0) scale(.5) rotate(-4deg);opacity:0;text-align:center;padding:16px 28px 15px;border-radius:24px;color:#fff;pointer-events:none;z-index:3;width:max-content;max-width:calc(100vw - 32px)}
+#verdict.la{opacity:1;transform:translate(-50%,0) scale(1) rotate(-2deg);transition:transform .35s cubic-bezier(.2,1.9,.4,1),opacity .1s}#verdict.ok{background:var(--fonce)}#verdict.non{background:var(--rose)}
+#verdict b{display:block;font:800 clamp(34px,10vw,48px)/1 Lexend,sans-serif;text-transform:uppercase}#verdict span{display:block;margin-top:6px;font-size:18px;font-weight:500;line-height:1.3;text-wrap:balance}
+#choix{position:fixed;left:50%;bottom:calc(var(--bas) + 8px);width:min(460px,calc(100vw - 28px));transform:translateX(-50%);display:none;grid-template-columns:1fr 1fr;gap:12px;z-index:4}#choix.la{display:grid}#choix.n1{grid-template-columns:minmax(0,230px);justify-content:center}
+#choix button{min-height:76px;border-radius:24px;background:var(--blanc);padding:12px 10px 16px;font-weight:600;font-size:18px;line-height:1.2;box-shadow:0 6px 0 #0b7a4a55;animation:monte .35s cubic-bezier(.2,1.4,.4,1) backwards}#choix button+button{animation-delay:.07s}#choix button:active{transform:translateY(4px);box-shadow:0 2px 0 #0b7a4a55}#choix img{display:block;width:100%;height:104px;object-fit:contain;pointer-events:none}
+#choix.n2 .oui,#choix.n2 .non{font-size:22px}#choix .oui{background:var(--fonce);color:#fff;box-shadow:0 6px 0 #065232}#choix .non{background:var(--rose);color:#fff;box-shadow:0 6px 0 #84002b}@keyframes monte{from{transform:translateY(60px);opacity:0}}
+#fin{justify-content:flex-end;padding:0 14px calc(var(--bas) + 4px)}.carte{background:var(--blanc);border-radius:24px;padding:26px 22px 20px;animation:monte .5s cubic-bezier(.2,1.2,.4,1)}
+.carte h2{font-size:clamp(32px,9.4vw,42px);color:var(--fonce)}.carte p{margin-top:10px}.carte .cta{margin-top:18px}.carte ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.carte li{padding-left:28px;position:relative}.carte li::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:50%;background:var(--vert)}.carte li.x::before{background:var(--rose)}
+.suite{border-top:2px solid #0b7a4a22;padding-top:12px;font-size:15.5px}.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-top:12px}.liens>*{background:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-size:16px;font-weight:500;color:var(--fonce)}
+#eclats{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}#eclats i{position:absolute;width:12px;height:12px;border-radius:3px}
+@media(max-height:700px){.carte{padding:20px 18px 12px;font-size:16px}#serrer{width:108px;height:108px}#choix img{height:78px}#accueil h1{font-size:44px}}
+@media(min-aspect-ratio:1/1) and (min-width:800px){#fin{align-items:flex-end;justify-content:center;padding-right:6vw}#serrer{width:118px;height:118px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}}
+</style></head><body data-phase="charge">
+<canvas id="scene" aria-label="La cuisine de Jonas en 3D"></canvas>
+<div id="barre"><div id="fil" aria-hidden="true"><i></i></div><button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="o" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div>
+<section class="ecran" id="accueil"><div><h1 class="titre">J’ai peur de mal faire</h1><p class="ep">Épisode 1 · Les premiers morceaux</p><p style="display:inline-block;margin-top:12px;padding:6px 16px;border-radius:99px;background:#fffbf9e6;font-size:14px;font-weight:500">Prototype, conseils en cours de relecture</p></div><div class="bas"><button id="jouer" class="cta" type="button" disabled>On met la table…</button><p>Trois minutes, avec le son</p></div></section>
+<div id="consigne" role="status"></div><div id="verdict" role="status"></div>
+<div id="bulle" aria-live="polite"><span id="qui"></span><span id="texte"></span></div>
+<button id="serrer" type="button"><span>Serrez</span></button><div id="choix"></div>
+<section class="ecran" id="fin"><div class="carte"><h2 class="titre">Ce soir, pincez avant de servir</h2><p id="bilan"></p><ul><li>Ça s’écrase entre deux doigts&nbsp;: ses gencives y arriveront.</li><li>Gros comme son poing, pour qu’il l’attrape seul.</li><li class="x">Petit et rond, comme le raisin&nbsp;: on le coupe en quatre.</li></ul><p class="suite"><b>Demain&nbsp;: le haut-le-cœur.</b> Il tousse et fait du bruit&nbsp;? Restez près de lui, laissez-le faire. S’il ne fait plus de bruit ou ne respire plus, appelez le 15.</p><a class="cta" href="https://www.cuisinez-pour-bebe.fr/dme-morceaux-et-finger-food/" target="_blank" rel="noopener">Lire l’article sur les morceaux</a><div class="liens"><button class="rejouer" type="button">Rejouer l’épisode</button></div></div></section>
+<div id="eclats" aria-hidden="true"></div>
+<script type="module" src="jeu.js"></script></body></html>
